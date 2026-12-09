@@ -547,3 +547,17 @@ if (modal && modalImage) {
         if (event.key === "ArrowRight") moveModal(1);
     });
 }
+
+const volunteerPopup = document.querySelector("#volunteer-popup");
+
+if (volunteerPopup) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("volunteer-popup-seen"); } catch {}
+    if (!seen) {
+        volunteerPopup.showModal();
+        try { sessionStorage.setItem("volunteer-popup-seen", "1"); } catch {}
+    }
+    volunteerPopup.addEventListener("click", (event) => {
+        if (event.target === volunteerPopup) volunteerPopup.close();
+    });
+}
